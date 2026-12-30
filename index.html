@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b18">
+  <meta name="description" content="A friendly, hands-on introduction to DevOps tools and practices.">
+  <title>Fieldnotes — DevOps, made practical</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231f;
+      --muted: #65736d;
+      --paper: #f7f7f2;
+      --white: #fff;
+      --green: #237b58;
+      --green-dark: #185b41;
+      --lime: #d7ed9f;
+      --line: #e5e8df;
+      --code: #101b18;
+      --shadow: 0 16px 40px rgba(27, 44, 35, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { height: 74px; border-bottom: 1px solid var(--line); background: rgba(247,247,242,.92); }
+    .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -.04em; font-size: 19px; }
+    .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 9px; background: var(--green); color: white; font-size: 16px; }
+    .brand small { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .13em; line-height: 1; }
+    nav { display: flex; gap: 30px; align-items: center; }
+    nav a { text-decoration: none; color: #53615b; font-size: 13px; font-weight: 650; }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    .top-cta { padding: 9px 15px; border-radius: 8px; background: var(--ink); color: white; text-decoration: none; font-size: 12px; font-weight: 700; }
+
+    .hero { position: relative; overflow: hidden; padding: 84px 0 70px; }
+    .hero:after { position: absolute; z-index: -1; content: ""; width: 470px; height: 470px; right: -80px; top: 10px; border: 1px solid #e6eadf; border-radius: 50%; box-shadow: 0 0 0 46px var(--paper), 0 0 0 47px #e6eadf, 0 0 0 95px var(--paper), 0 0 0 96px #e6eadf; opacity: .8; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 19px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 20px; height: 2px; background: var(--green); }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(42px, 6.4vw, 76px); line-height: 1.04; letter-spacing: -.065em; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 540px; margin: 22px 0 28px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 45px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 750; }
+    .button-primary { background: var(--green); color: white; }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-secondary { border-color: #dfe4da; background: white; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 37px; color: var(--muted); font-size: 12px; }
+    .avatars { display: flex; }
+    .avatar { display: grid; width: 25px; height: 25px; margin-left: -5px; place-items: center; border: 2px solid var(--paper); border-radius: 50%; background: #dce9d3; color: var(--green-dark); font-size: 9px; font-weight: 800; }
+    .avatar:first-child { margin-left: 0; background: #f1d8b8; }
+    .avatar:last-child { background: #d7d9f0; }
+
+    .section { padding: 73px 0; }
+    .section-white { background: var(--white); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 30px; }
+    .section-kicker { margin: 0 0 7px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(27px, 4vw, 38px); line-height: 1.15; letter-spacing: -.045em; }
+    .section-intro { max-width: 420px; margin: 0; color: var(--muted); font-size: 14px; }
+    .path-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .path-card { min-height: 202px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: white; transition: transform .18s, box-shadow .18s; }
+    .path-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .path-icon { display: grid; width: 39px; height: 39px; place-items: center; margin-bottom: 22px; border-radius: 10px; background: #eaf3e9; color: var(--green-dark); font-size: 17px; font-weight: 800; }
+    .path-card:nth-child(2) .path-icon { background: #f2ede1; color: #987238; }
+    .path-card:nth-child(3) .path-icon { background: #e8edf5; color: #546c93; }
+    .path-card:nth-child(4) .path-icon { background: #f1e9ee; color: #8a5978; }
+    .path-card h3 { margin: 0 0 7px; font-size: 16px; letter-spacing: -.025em; }
+    .path-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .tag { display: inline-block; margin-top: 14px; color: #7a867f; font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+
+    .lab-layout { display: grid; grid-template-columns: .83fr 1.17fr; gap: 47px; align-items: center; }
+    .lab-copy p { color: var(--muted); font-size: 14px; }
+    .lab-list { display: grid; gap: 12px; margin-top: 22px; }
+    .lab-list div { display: flex; gap: 10px; align-items: center; color: #435149; font-size: 12px; }
+    .check { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; border-radius: 50%; background: #e6f1e5; color: var(--green); font-size: 12px; font-weight: 900; }
+    .terminal { overflow: hidden; border-radius: 12px; background: var(--code); box-shadow: var(--shadow); color: #e5eee8; }
+    .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 13px 16px; border-bottom: 1px solid #28352f; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ed7568; }
+    .dot:nth-child(2) { background: #e8c15e; }
+    .dot:nth-child(3) { background: #62bb7c; }
+    .terminal-label { margin-left: 7px; color: #9caaa2; font-size: 10px; }
+    .terminal-body { min-height: 246px; padding: 18px 20px 14px; font: 12px/1.8 Consolas, "Courier New", monospace; }
+    .terminal-output { min-height: 111px; margin: 8px 0; color: #b7c8bd; white-space: pre-wrap; }
+    .prompt { color: #a4d68e; }
+    .command-row { display: flex; gap: 8px; }
+    .command-input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: #f4f8f5; font: inherit; }
+    .command-input::placeholder { color: #74857b; }
+    .run-button { padding: 5px 11px; border: 0; border-radius: 5px; background: #2b4838; color: #d9eedb; font-size: 10px; font-weight: 750; }
+    .run-button:hover { background: #38644a; }
+    .tool-tabs { display: flex; gap: 7px; padding: 0 20px 16px; }
+    .tool-tab { padding: 5px 9px; border: 1px solid #35443b; border-radius: 5px; background: transparent; color: #adbbb1; font-size: 10px; }
+    .tool-tab[aria-selected="true"] { border-color: #79b985; background: #203d2c; color: #d6eed6; }
+    .quick-commands { margin: 0 20px 18px; padding-top: 12px; border-top: 1px solid #28352f; }
+    .quick-label { display: block; margin-bottom: 7px; color: #84948a; font: 10px "Segoe UI", sans-serif; }
+    .quick-command { margin: 0 5px 3px 0; padding: 4px 7px; border: 1px solid #35443b; border-radius: 4px; background: transparent; color: #c8d6cc; font: 10px Consolas, monospace; }
+    .quick-command:hover { border-color: #79b985; }
+
+    .glossary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .glossary-card { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .glossary-card h3 { margin: 0 0 8px; font-size: 14px; }
+    .glossary-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .quiz { display: grid; grid-template-columns: 1fr 1.12fr; gap: 42px; align-items: center; padding: 30px; border-radius: 14px; background: #eaf1e4; }
+    .quiz .section-kicker { color: #518155; }
+    .quiz h2 { max-width: 340px; font-size: 30px; }
+    .quiz p { color: #58675a; font-size: 13px; }
+    .quiz-options { display: grid; gap: 9px; }
+    .quiz-option { padding: 12px 14px; border: 1px solid #d5dfd0; border-radius: 8px; background: rgba(255,255,255,.75); color: #34443a; text-align: left; font-size: 12px; }
+    .quiz-option:hover { border-color: var(--green); }
+    .quiz-option.correct { border-color: #498851; background: #e0f1df; }
+    .quiz-option.incorrect { border-color: #c67d67; background: #fae8e1; }
+    .quiz-result { min-height: 22px; margin: 5px 0 0; font-size: 12px; font-weight: 700; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 3px solid #8bbd70; outline-offset: 3px; }
+
+    @media (max-width: 780px) {
+      .hero { padding: 65px 0 55px; }
+      .hero:after { right: -290px; opacity: .5; }
+      .path-grid { grid-template-columns: repeat(2, 1fr); }
+      .lab-layout { grid-template-columns: 1fr; gap: 27px; }
+      .glossary { grid-template-columns: repeat(2, 1fr); }
+      .quiz { grid-template-columns: 1fr; gap: 12px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .topbar { height: 64px; }
+      nav { gap: 14px; }
+      nav a { font-size: 11px; }
+      nav a:nth-child(2) { display: none; }
+      .top-cta { padding: 8px 10px; font-size: 10px; }
+      .brand { font-size: 16px; }
+      .hero { padding-top: 55px; }
+      .hero-copy { font-size: 15px; }
+      .section { padding: 52px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 12px; }
+      .path-grid, .glossary { grid-template-columns: 1fr; }
+      .path-card { min-height: 0; }
+      .path-icon { margin-bottom: 13px; }
+      .quiz { padding: 22px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="Fieldnotes home">
+        <span class="brand-mark" aria-hidden="true">f.</span>
+        <span>fieldnotes<small>DEVOPS LEARNING LAB</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#learning-path">Learning path</a>
+        <a href="#toolbox">Toolbox</a>
+        <a class="top-cta" href="#quick-check">Try a quick check <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <p class="eyebrow">A practical start to DevOps</p>
+      <h1>Build, ship, and learn.<br><span>One step at a time.</span></h1>
+      <p class="hero-copy">A friendly field guide to the tools and ideas behind modern software delivery. Learn the basics, try safe examples, and see how it all fits together.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#learning-path">Explore the learning path <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary" href="#toolbox">Open the toolbox</a>
+      </div>
+      <div class="hero-note">
+        <span class="avatars" aria-hidden="true"><span class="avatar">D</span><span class="avatar">O</span><span class="avatar">S</span></span>
+        <span>Made for curious beginners. No setup required.</span>
+      </div>
+    </section>
+
+    <section class="section section-white" id="learning-path">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">The learning path</p><h2>Four building blocks.<br>A whole new workflow.</h2></div>
+          <p class="section-intro">DevOps is a way for development and operations teams to work together. Start with these foundations and connect the dots.</p>
+        </div>
+        <div class="path-grid">
+          <article class="path-card">
+            <div class="path-icon" aria-hidden="true">⌘</div>
+            <h3>Linux &amp; command line</h3>
+            <p>Move around files and understand the shell where many developer tools live.</p>
+            <span class="tag">01 · Navigate</span>
+          </article>
+          <article class="path-card">
+            <div class="path-icon" aria-hidden="true">⑂</div>
+            <h3>Git &amp; collaboration</h3>
+            <p>Track changes, work on branches, and share a history your team can trust.</p>
+            <span class="tag">02 · Collaborate</span>
+          </article>
+          <article class="path-card">
+            <div class="path-icon" aria-hidden="true">▣</div>
+            <h3>Containers</h3>
+            <p>Package an app with its dependencies so it behaves consistently in each environment.</p>
+            <span class="tag">03 · Package</span>
+          </article>
+          <article class="path-card">
+            <div class="path-icon" aria-hidden="true">↻</div>
+            <h3>CI/CD &amp; delivery</h3>
+            <p>Automate checks and repeatable steps from a code change to a release.</p>
+            <span class="tag">04 · Deliver</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="toolbox">
+      <div class="wrap lab-layout">
+        <div class="lab-copy">
+          <p class="section-kicker">The practice toolbox</p>
+          <h2>Get comfortable with the commands.</h2>
+          <p>Pick a topic, then try a sample command. This little terminal is a simulator: it explains common commands without running anything on your computer.</p>
+          <div class="lab-list">
+            <div><span class="check" aria-hidden="true">✓</span> Learn what a command is for</div>
+            <div><span class="check" aria-hidden="true">✓</span> Safe to experiment — no real system changes</div>
+            <div><span class="check" aria-hidden="true">✓</span> No account, install, or backend needed</div>
+          </div>
+        </div>
+        <div class="terminal" aria-label="Command practice simulator">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-label">practice terminal · simulator only</span></div>
+          <div class="terminal-body">
+            <div><span class="prompt">learner@fieldnotes:~$</span> <span id="last-command">help</span></div>
+            <div class="terminal-output" id="terminal-output" role="status" aria-live="polite">Welcome! Choose a topic or try a command below. Nothing runs on your device.</div>
+            <form class="command-row" id="command-form">
+              <label class="sr-only" for="command-input">Enter a sample command</label>
+              <span class="prompt" aria-hidden="true">$</span>
+              <input class="command-input" id="command-input" autocomplete="off" spellcheck="false" placeholder="Type a command, e.g. git status">
+              <button class="run-button" type="submit">Explain ↵</button>
+            </form>
+          </div>
+          <div class="tool-tabs" role="tablist" aria-label="Command topics">
+            <button class="tool-tab" type="button" role="tab" aria-selected="true" data-tool="linux">Linux</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="git">Git</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="docker">Docker</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="cicd">CI/CD</button>
+          </div>
+          <div class="quick-commands">
+            <span class="quick-label">TRY A SAMPLE</span>
+            <div id="quick-commands"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="concepts">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="section-kicker">The big ideas</p><h2>DevOps, without the jargon.</h2></div>
+          <p class="section-intro">Tools help, but the goal is better teamwork and more dependable software. Here's a quick pocket glossary.</p>
+        </div>
+        <div class="glossary">
+          <article class="glossary-card"><h3>Version control</h3><p>A history of changes to your files. Git lets a team work on changes and combine them carefully.</p></article>
+          <article class="glossary-card"><h3>Continuous integration</h3><p>Automatically build and test code changes regularly, so issues are easier to spot early.</p></article>
+          <article class="glossary-card"><h3>Continuous delivery</h3><p>Keep software in a ready-to-release state using repeatable checks and deployment steps.</p></article>
+          <article class="glossary-card"><h3>Container</h3><p>A portable package for an app and its runtime needs. Docker is a popular container tool.</p></article>
+          <article class="glossary-card"><h3>Infrastructure as code</h3><p>Describe infrastructure in versioned files, so environments can be reviewed and reproduced.</p></article>
+          <article class="glossary-card"><h3>Monitoring</h3><p>Observe an app's health and performance, then use those signals to improve reliability.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quick-check">
+      <div class="wrap quiz">
+        <div>
+          <p class="section-kicker">Quick knowledge check</p>
+          <h2>What does Git help a team do?</h2>
+          <p>Pick the best answer. You can try again if you miss it.</p>
+        </div>
+        <div>
+          <div class="quiz-options" role="group" aria-label="Choose an answer">
+            <button class="quiz-option" type="button" data-correct="false">Host and run production servers</button>
+            <button class="quiz-option" type="button" data-correct="true">Track changes and collaborate on code</button>
+            <button class="quiz-option" type="button" data-correct="false">Automatically design a website</button>
+          </div>
+          <p class="quiz-result" id="quiz-result" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>Fieldnotes · DevOps Learning Lab</span><span>A small, static learning project. Keep exploring, keep shipping.</span></div>
+  </footer>
+
+  <script>
+    const topics = {
+      linux: {
+        commands: ["pwd", "ls", "whoami"],
+        explanations: {
+          pwd: "Print working directory: shows the folder you are currently in.",
+          ls: "List: shows the files and folders in the current directory.",
+          whoami: "Prints the username of the current shell session."
+        }
+      },
+      git: {
+        commands: ["git status", "git log --oneline", "git branch"],
+        explanations: {
+          "git status": "Shows changed files and the current branch. It does not change your files.",
+          "git log --oneline": "Shows a compact list of recent commits (saved change snapshots).",
+          "git branch": "Lists your local branches. A branch is an independent line of work."
+        }
+      },
+      docker: {
+        commands: ["docker ps", "docker images", "docker build -t app ."],
+        explanations: {
+          "docker ps": "Lists running containers. Add -a to include stopped containers.",
+          "docker images": "Lists container images stored locally. An image is a packaged app template.",
+          "docker build -t app .": "Builds an image named app using the Dockerfile in the current folder."
+        }
+      },
+      cicd: {
+        commands: ["build", "test", "deploy"],
+        explanations: {
+          build: "A pipeline build turns source code into an application artifact.",
+          test: "Automated tests check that expected behavior still works after a change.",
+          deploy: "A deployment releases a built version to an environment. Teams add checks and approvals."
+        }
+      }
+    };
+
+    const commandInput = document.getElementById("command-input");
+    const commandOutput = document.getElementById("terminal-output");
+    const lastCommand = document.getElementById("last-command");
+    const quickCommands = document.getElementById("quick-commands");
+    let activeTopic = "linux";
+
+    function renderCommands() {
+      quickCommands.replaceChildren();
+      topics[activeTopic].commands.forEach((command) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quick-command";
+        button.textContent = command;
+        button.addEventListener("click", () => explainCommand(command));
+        quickCommands.append(button);
+      });
+    }
+
+    function explainCommand(command) {
+      const normalized = command.trim().replace(/\s+/g, " ");
+      if (!normalized) return;
+      lastCommand.textContent = normalized;
+      const explanation = topics[activeTopic].explanations[normalized];
+      commandOutput.textContent = explanation || "That sample is not in this topic yet. Choose one of the suggested commands below to see a safe explanation.";
+      commandInput.value = "";
+    }
+
+    document.querySelectorAll(".tool-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeTopic = tab.dataset.tool;
+        document.querySelectorAll(".tool-tab").forEach((item) => {
+          item.setAttribute("aria-selected", String(item === tab));
+        });
+        commandOutput.textContent = "Topic changed. Choose a sample command to see what it means.";
+        lastCommand.textContent = activeTopic.toUpperCase();
+        renderCommands();
+      });
+    });
+
+    document.getElementById("command-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      explainCommand(commandInput.value);
+    });
+
+    document.querySelectorAll(".quiz-option").forEach((option) => {
+      option.addEventListener("click", () => {
+        const correct = option.dataset.correct === "true";
+        document.querySelectorAll(".quiz-option").forEach((item) => item.classList.remove("correct", "incorrect"));
+        option.classList.add(correct ? "correct" : "incorrect");
+        document.getElementById("quiz-result").textContent = correct
+          ? "That's right! Git keeps a history of changes and helps people work together."
+          : "Not quite. Git is for tracking changes and collaborating on code. Try again!";
+      });
+    });
+
+    renderCommands();
+  </script>
+</body>
+</html>
