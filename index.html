@@ -97,7 +97,7 @@
     .command-input::placeholder { color: #74857b; }
     .run-button { padding: 5px 11px; border: 0; border-radius: 5px; background: #2b4838; color: #d9eedb; font-size: 10px; font-weight: 750; }
     .run-button:hover { background: #38644a; }
-    .tool-tabs { display: flex; gap: 7px; padding: 0 20px 16px; }
+    .tool-tabs { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 20px 16px; }
     .tool-tab { padding: 5px 9px; border: 1px solid #35443b; border-radius: 5px; background: transparent; color: #adbbb1; font-size: 10px; }
     .tool-tab[aria-selected="true"] { border-color: #79b985; background: #203d2c; color: #d6eed6; }
     .quick-commands { margin: 0 20px 18px; padding-top: 12px; border-top: 1px solid #28352f; }
@@ -226,7 +226,7 @@
         <div class="lab-copy">
           <p class="section-kicker">The practice toolbox</p>
           <h2>Get comfortable with the commands.</h2>
-          <p>Pick a topic, then try a sample command. This little terminal is a simulator: it explains common commands without running anything on your computer.</p>
+          <p>Pick a tool, then try a sample command. This little terminal is a simulator: it explains common commands without running anything on your computer.</p>
           <div class="lab-list">
             <div><span class="check" aria-hidden="true">✓</span> Learn what a command is for</div>
             <div><span class="check" aria-hidden="true">✓</span> Safe to experiment — no real system changes</div>
@@ -245,11 +245,14 @@
               <button class="run-button" type="submit">Explain ↵</button>
             </form>
           </div>
-          <div class="tool-tabs" role="tablist" aria-label="Command topics">
+          <div class="tool-tabs" role="tablist" aria-label="DevOps tools">
             <button class="tool-tab" type="button" role="tab" aria-selected="true" data-tool="linux">Linux</button>
             <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="git">Git</button>
             <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="docker">Docker</button>
             <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="cicd">CI/CD</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="terraform">Terraform</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="kubernetes">Kubernetes</button>
+            <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tool="ansible">Ansible</button>
           </div>
           <div class="quick-commands">
             <span class="quick-label">TRY A SAMPLE</span>
@@ -270,8 +273,9 @@
           <article class="glossary-card"><h3>Continuous integration</h3><p>Automatically build and test code changes regularly, so issues are easier to spot early.</p></article>
           <article class="glossary-card"><h3>Continuous delivery</h3><p>Keep software in a ready-to-release state using repeatable checks and deployment steps.</p></article>
           <article class="glossary-card"><h3>Container</h3><p>A portable package for an app and its runtime needs. Docker is a popular container tool.</p></article>
-          <article class="glossary-card"><h3>Infrastructure as code</h3><p>Describe infrastructure in versioned files, so environments can be reviewed and reproduced.</p></article>
+          <article class="glossary-card"><h3>Infrastructure as code</h3><p>Describe infrastructure in versioned files. Terraform helps provision it; Ansible helps configure systems.</p></article>
           <article class="glossary-card"><h3>Monitoring</h3><p>Observe an app's health and performance, then use those signals to improve reliability.</p></article>
+          <article class="glossary-card"><h3>Orchestration</h3><p>Kubernetes coordinates containers across machines, helping manage deployments and scaling.</p></article>
         </div>
       </div>
     </section>
@@ -331,6 +335,27 @@
           build: "A pipeline build turns source code into an application artifact.",
           test: "Automated tests check that expected behavior still works after a change.",
           deploy: "A deployment releases a built version to an environment. Teams add checks and approvals."
+        }
+      },
+      terraform: {
+        commands: ["terraform fmt -check", "terraform validate"],
+        explanations: {
+          "terraform fmt -check": "Checks whether Terraform files follow the standard formatting without changing them.",
+          "terraform validate": "Checks Terraform configuration for syntax and internal consistency."
+        }
+      },
+      kubernetes: {
+        commands: ["kubectl get pods", "kubectl get services"],
+        explanations: {
+          "kubectl get pods": "Lists pods in the current Kubernetes namespace. A pod is the smallest deployable unit.",
+          "kubectl get services": "Lists services, which provide stable network access to selected pods."
+        }
+      },
+      ansible: {
+        commands: ["ansible --version", "ansible-playbook --syntax-check site.yml"],
+        explanations: {
+          "ansible --version": "Shows the installed Ansible version and related configuration paths.",
+          "ansible-playbook --syntax-check site.yml": "Checks a playbook for syntax errors without applying its tasks to any machines."
         }
       }
     };
