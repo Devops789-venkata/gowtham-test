@@ -15,3 +15,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Deploy index.html to EC2
+        env:
+          EC2_HOST: 3.26.55.84
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          rsync -az \
+            -e "ssh -i $EC2_SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            --rsync-path="sudo rsync" \
+            ./index.html "ubuntu@$EC2_HOST:/var/www/html/"
